@@ -1,0 +1,44 @@
+{
+    "USER001": {
+        "nama pengguna": "Jessica",
+        "saldo": 180.0,
+        "riwayat penyetoran": [
+            {
+                "tanggal dan waktu transaksi": "2026-12-08 17:40:00",
+                "jenis transaksi": "penyetoran",
+                "jenis sampah": "plastik",
+                "berat sampah (kg)": 1,
+                "poin diperoleh": 40
+            }
+        ],
+        "riwayat penukaran": []
+    },
+    "USER002": {
+        "nama pengguna": "Gabriel",
+        "saldo": 260,
+        "riwayat penyetoran": [
+            {
+                "tanggal dan waktu transaksi": "2026-12-08 17:43:00",
+                "jenis transaksi": "penyetoran",
+                "jenis sampah": "kertas",
+                "berat sampah (kg)": 2,
+                "poin diperoleh": 60
+            }
+        ],
+        "riwayat penukaran": []
+    },
+    "USER003": {
+        "nama pengguna": "Rahmat",
+        "saldo": 350,
+        "riwayat transaksi": [
+            {
+                "tanggal dan waktu transaksi": "2026-12-08 17:40:00",
+                "jenis transaksi": "penyetoran",
+                "jenis sampah": "kaleng",
+                "berat sampah (kg)": 1,
+                "poin diperoleh": 50
+            }
+        ],
+        "riwayat penukaran": []
+    }
+}
