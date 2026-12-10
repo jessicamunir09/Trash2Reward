@@ -25,11 +25,10 @@ def penukaran_poin(id_pengguna, saldo):
     else:
         print("Jenis reward tidak valid!")
 
-        muat_data_pengguna()
+        return saldo
 
     if saldo >= harga_reward:
         saldo = pengelolaan_saldo_berkurang(id_pengguna, saldo, harga_reward)
-        simpan_saldo(id_pengguna, saldo)
         simpan_data_penukaran(id_pengguna, jenis_reward, harga_reward, saldo)
 
         print("Penukaran berhasil, reward diproses...")

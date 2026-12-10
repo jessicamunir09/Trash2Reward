@@ -47,6 +47,7 @@ def setoran_sampah(id_pengguna, saldo):
         input_pilihan_setoran = input("\nApakah Anda ingin menyetor sampah lagi? (Ya/Tidak): ").lower()
         while input_pilihan_setoran != "ya" and input_pilihan_setoran != "tidak":
             print("Pilihan tidak valid!")
+            input_pilihan_setoran = input("\nApakah Anda ingin menyetor sampah lagi? (Ya/Tidak): ").lower()
 
         if input_pilihan_setoran == "ya":
             pilihan_setoran = "ya"
@@ -55,6 +56,6 @@ def setoran_sampah(id_pengguna, saldo):
 
     print(f"\nTotal poin yang diperoleh dari hasil setoran sampah Anda adalah {poin_diperoleh} poin.")
 
-    pengelolaan_saldo_bertambah(id_pengguna, poin_diperoleh, saldo)
+    saldo = pengelolaan_saldo_bertambah(id_pengguna, poin_diperoleh, saldo)
     simpan_data_setoran(id_pengguna, detail_setoran, saldo)
     return saldo

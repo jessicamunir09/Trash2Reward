@@ -39,7 +39,7 @@ if pilihan_masuk == "1":
             sys.exit()
 
 elif pilihan_masuk == "2":
-    pendaftaran()
+    id_pengguna, saldo = pendaftaran()
 
 else:
     print("Pilihan tidak valid! Silakan pilih 1 atau 2.")
@@ -53,21 +53,21 @@ if pertanyaan_aktivitas.lower() == "ya":
     print("1. Setoran Sampah\n"
           "2. Penukaran Reward\n"
           "3. Keluar\n")
-pilihan_aktivitas = input("Masukkan pilihan Anda (1/2/3): ")
+    pilihan_aktivitas = input("Masukkan pilihan Anda (1/2/3): ")
 
-if pilihan_aktivitas == "1":
-    saldo = setoran_sampah(id_pengguna, saldo)
-    print("=" * 50)
-    print("HALAMAN LANJUTAN DARI SETORAN".center(50))
-    print("=" * 50)
-    pilihan_penukaran = input("Apakah Anda ingin melanjutkan penukaran reward? (ya/tidak): ").lower()
-    if pilihan_penukaran == "ya":
+    if pilihan_aktivitas == "1":
+        saldo = setoran_sampah(id_pengguna, saldo)
+        print("=" * 50)
+        print("HALAMAN LANJUTAN DARI SETORAN".center(50))
+        print("=" * 50)
+        pilihan_penukaran = input("Apakah Anda ingin melanjutkan penukaran reward? (ya/tidak): ").lower()
+        if pilihan_penukaran == "ya":
+            penukaran_poin(id_pengguna, saldo)
+        else:
+            print("Terimakasih sudah menyetor sampah di Trash2Reward!")
+
+    elif pilihan_aktivitas == "2":
         penukaran_poin(id_pengguna, saldo)
+        print("Terimakasih sudah menggunakan program Trash2Reward!")
     else:
-        print("Terimakasih sudah menyetor sampah di Trash2Reward!")
-
-elif pilihan_aktivitas == "2":
-    penukaran_poin(id_pengguna, saldo)
-    print("Terimakasih sudah menggunakan program Trash2Reward!")
-else:
-    sys.exit()
+        sys.exit()
