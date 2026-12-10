@@ -75,11 +75,11 @@ def main():
                     print("Jawaban tidak valid! Silakan ketik Ya atau Tidak.")
                     jawaban_lanjut_penukaran = input("Apakah Anda ingin melanjutkan penukaran reward? (ya/tidak): ").strip().lower()
             
-                if jawaban_lanjut_penukaran == "ya":
-                    saldo = penukaran_poin(id_pengguna)
-                elif jawaban_lanjut_penukaran == "tidak":
-                    print("Terima kasih telah menyetor sampah di Trash2Reward!")
-                    break
+                    if jawaban_lanjut_penukaran == "ya":
+                        saldo = penukaran_poin(id_pengguna)
+                    elif jawaban_lanjut_penukaran == "tidak":
+                        print("Terima kasih telah menyetor sampah di Trash2Reward!")
+                        break
 
             elif pilihan_aktivitas == "2":
                 saldo = penukaran_poin(id_pengguna)
