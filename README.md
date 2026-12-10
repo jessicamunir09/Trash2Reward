@@ -1,6 +1,10 @@
 # TRASH2REWARD
 
-Program manajemen bank sampah berbasis CLI (*Command Line Interface*) menggunakan Python. Pengguna dapat mendaftarkan akun, menyetorkan sampah (Plastik, Kertas, Kaleng) untuk mengumpulkan poin, serta menukarkan poin dengan berbagai pilihan reward.
+Trash2Reward merupakan program pengelolaan sampah berbasis Python yang bertujuan untuk meningkatkan kesadaran masyarakat dalam menjaga lingkungan melalui sistem penghargaan (reward).
+
+Program ini memungkinkan pengguna untuk melakukan login, mendaftarkan akun, mencatat setoran sampah, memperoleh poin dari sampah yang disetorkan, serta menukarkan poin yang telah dikumpulkan dengan reward yang tersedia.
+
+Dengan adanya program ini, pengguna diharapkan lebih termotivasi untuk memilah dan menyetorkan sampah sehingga sampah dapat dikelola dengan lebih baik dan memiliki nilai ekonomis.
 
 ## Anggota Kelompok
 
@@ -10,58 +14,73 @@ Program manajemen bank sampah berbasis CLI (*Command Line Interface*) menggunaka
 
 ## Petunjuk Menjalankan Program
 
-1. Kumpulkan sampah terlebih dahulu (Plastik, Kertas, atau Kaleng).
+1. Persiapan Program
+- Pastikan Python sudah terinstal di komputer.
+- Pastikan Visual Studio Code (VS Code) sudah terinstal.
+- Siapkan seluruh file Python yang dibutuhkan oleh program Trash2Reward.
+- Pastikan semua file berada dalam satu folder proyek atau direktori yang dapat diakses oleh Python.
 
-2. Lalu pengguna diajak untuk memilih kategori *"1. Masuk (Login), apabila sudah memiliki" "2. Daftar (Sign Up), apabila belum memiliki akun "*. 
-    - Jika pengguna memilih kategori "1. Masuk (Login), apabila sudah memiliki", maka pengguna harus memasukan id yang sudah terdaftar di dalam program, lalu jika id pengguna tidak di temukan maka pengguna diajak untuk mendaftar *"Apakah Anda ingin mendaftar sekarang? (Ya/Tidak)"* . 
-    - Jika pengguna memilih kategori "2. Daftar (Sign Up), apabila belum memiliki akun" maka pengguna harus terlebih dahulu mendaftar dengan memasukan id yang baru dan memassukan nama pengguna.
+2. Membuka Folder Proyek
+- Buka aplikasi Visual Studio Code.
+- Pilih menu File, kemudian klik Open Folder.
+- Cari dan pilih folder proyek Trash2Reward.
+- Pastikan seluruh file program terlihat pada bagian Explorer di sebelah kiri.
 
-3. Lalu pengguna diajak untuk memilih "Apakah Anda ingin melanjutkan aktivitas di program Trash2Reward? (Ya/Tidak): "
-    - Jika pengguna memilih "ya", maka pengguna diajak untuk *"Masukkan pilihan Anda (1/2/3): "* *"1. Setoran Sampah" "2. Penukaran Reward" "3. Keluar"*
-        - Jika pengguna memilih "1. Setoran Sampah maka akan pengguna harus memasukan data seperti "Jenis sampah"(plastik, kertas, atau kaleng), dan "Berat sampah(kg)". Setelah poin dihitung, pengguna akan ditanya "Apakah Anda ingin menyetor sampah lagi? (Ya/Tidak)". Jika sudah selesai menyetor, saldo otomatis bertambah dan program menanyakan "Apakah Anda ingin melanjutkan penukaran reward? (ya/tidak)".
-        - Jika pengguna memilih "2. Penukaran Reward, maka program menampilkan daftar reward beserta poin yang dibutuhkan, lalu pengguna memasukkan kode reward yang ingin ditukar. Jika saldo mencukupi, penukaran berhasil dan saldo otomatis berkurang; jika saldo tidak cukup, penukaran dibatalkan.
-        - Jika pengguna memilih "3. Keluar", maka pengguna keluar dari menu aktivitas dan program selesai dijalankan.
-    - Jika pengguna memilih "tidak", maka program akan berhenti dan keluar.
+3. Menjalankan Program
+#CARA 1
+- Buka file main.py.
+- Klik tombol Run Python File (ikon segitiga ▶) di pojok kanan atas VS Code.
+- Tunggu hingga terminal terbuka dan program mulai dijalankan.
+- Program Trash2Reward akan menampilkan halaman awal pada terminal.
+- Ikuti instruksi dan masukkan pilihan sesuai menu yang tersedia.
 
-## Data Contoh
+#CARA 2
+- Buka file main.py di VS Code.
+- Pilih menu Terminal, kemudian klik New Terminal.
+- Pastikan terminal berada di dalam direktori folder proyek Trash2Reward.
+- Ketik perintah python main.py pada terminal.
+- Tekan tombol Enter untuk menjalankan program.
+- Jika perintah tersebut tidak berhasil, gunakan perintah py main.py.
 
-Berikut adalah beberapa skenario data input yang dapat digunakan untuk menguji seluruh fitur program **Trash2Reward** dari awal hingga akhir:
+4. Memulai Program
+- Setelah program dijalankan, halaman awal Trash2Reward akan ditampilkan pada terminal.
+- Program menampilkan pilihan login dan pendaftaran akun.
+- Pengguna dapat memilih:
+  - Ketik 1 untuk masuk (Login) jika sudah memiliki akun.
+  - Ketik 2 untuk mendaftar (Sign Up) jika belum memiliki akun.
 
-### Skenario 1: Pendaftaran Akun Baru & Setoran Sampah
+5. Melakukan Login
+- Jika memilih menu Login, masukkan ID pengguna yang sudah terdaftar.
+- Jika ID ditemukan, login berhasil dan program menampilkan nama pengguna serta saldo poin.
+- Jika ID tidak ditemukan, program akan menampilkan pemberitahuan bahwa pengguna belum terdaftar.
+- Pengguna dapat memilih untuk melakukan pendaftaran akun atau mengakhiri program.
 
-* **Pilihan Menu Awal:** `2` *(Daftar/Sign Up)*
-* **ID Pengguna Baru:** `USER005`
-* **Nama Pengguna:** `Budi`
-* **Lanjut Aktivitas:** `Ya`
-* **Pilih Aktivitas:** `1` *(Setoran Sampah)*
-* **Input Setoran 1:**
-    * Jenis sampah: `plastik`
-    * Berat sampah: `2.5`   *(menghasilkan 100 poin)*
-    * Setor sampah lagi?: `ya`
-* **Input Setoran 2:**
-    * Jenis sampah: `kaleng`
-    * Berat sampah: `3` *(menghasilkan 150 poin)*
-    * Setor sampah lagi?: `tidak`
-* **Hasil yang Diharapkan:** Akun `USER005` tersimpan di `data_pengguna.json` dengan total saldo **250 poin** beserta 2 catatan di `riwayat penyetoran`.
+6. Melakukan Pendaftaran Akun
+- Jika memilih menu Sign Up atau menyetujui pendaftaran setelah login gagal, pengguna akan diarahkan ke halaman pendaftaran.
+- Ikuti instruksi program untuk mengisi data yang diperlukan.
+- Setelah pendaftaran berhasil, program akan memberikan ID pengguna dan saldo poin awal.
+- Simpan ID pengguna untuk digunakan saat login berikutnya.
 
----
+7. Memilih Aktivitas Program
+- Setelah berhasil login atau mendaftar, pengguna akan ditanya apakah ingin melanjutkan aktivitas.
+- Jika menjawab Ya, halaman aktivitas akan ditampilkan.
+- Terdapat tiga pilihan aktivitas:
+  - Ketik 1 untuk melakukan setoran sampah.
+  - Ketik 2 untuk melakukan penukaran reward.
+  - Ketik 3 untuk keluar dari program.
 
-### Skenario 2: Login Akun Lama & Penukaran Reward (Berhasil)
+8. Melakukan Setoran Sampah
+- Pilih menu 1. Setoran Sampah.
+- Ikuti instruksi yang ditampilkan untuk mencatat data sampah yang disetorkan.
+- Setelah proses setoran selesai, program akan menampilkan halaman lanjutan.
+- Pengguna akan ditanya apakah ingin melanjutkan ke proses penukaran reward.
 
-* **Pilihan Menu Awal:** `1` *(Masuk/Login)*
-* **ID Pengguna:** `USER005`
-* **Lanjut Aktivitas:** `Ya`
-* **Pilih Aktivitas:** `2` *(Penukaran Reward)*
-* **Kode Reward:** `RWD03` *(syarat penukaran 200 poin)*
-* **Hasil yang Diharapkan:** Login berhasil, penukaran sukses, sisa saldo berkurang menjadi **50 poin**, dan tercatat di `riwayat penukaran`.
+9. Melakukan Penukaran Reward
+- Pilih menu 2. Penukaran Reward atau lanjutkan ke penukaran setelah melakukan setoran sampah.
+- Ikuti instruksi yang ditampilkan untuk memilih reward yang tersedia.
+- Program akan memproses penukaran menggunakan poin yang dimiliki pengguna.
 
----
-
-### Skenario 3: Penukaran Reward Gagal (Saldo Tidak Mencukupi)
-
-* **Pilihan Menu Awal:** `1` *(Masuk/Login)*
-* **ID Pengguna:** `USER005` *(sisa saldo 50 poin)*
-* **Lanjut Aktivitas:** `Ya`
-* **Pilih Aktivitas:** `2` *(Penukaran Reward)*
-* **Kode Reward:** `RWD01` *(syarat penukaran 550 poin)*
-* **Hasil yang Diharapkan:** Muncul pesan bahwa penukaran gagal karena poin tidak mencukupi, dan saldo tetap **50 poin**.
+10. Mengakhiri Program
+- Pengguna dapat memilih menu 3. Keluar pada halaman aktivitas.
+- Pengguna juga dapat menjawab Tidak ketika ditanya apakah ingin melanjutkan aktivitas.
+- Program akan menampilkan pesan terima kasih dan mengakhiri proses penggunaan.

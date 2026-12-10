@@ -1,19 +1,19 @@
 {
     "USER001": {
         "nama pengguna": "Jessica",
-        "saldo": 240.0,
+        "saldo": 250.0,
         "riwayat penyetoran": [],
         "riwayat penukaran": []
     },
     "USER002": {
         "nama pengguna": "Gabriel",
-        "saldo": 260,
+        "saldo": 250.0,
         "riwayat penyetoran": [],
         "riwayat penukaran": []
     },
     "USER003": {
         "nama pengguna": "Rahmat",
-        "saldo": 190.0,
+        "saldo": 250.0,
         "riwayat penyetoran": [],
         "riwayat penukaran": []
     }
