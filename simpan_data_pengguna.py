@@ -6,12 +6,12 @@ def tulis_data_pengguna(data_pengguna):
     with open(nama_file, "w", encoding = "utf-8") as file:
         json.dump(data_pengguna, file, indent = 4)
 
-def simpan_data_pendaftaran(id_pengguna, nama_pengguna, saldo_awal = 0):
+def simpan_data_pendaftaran(id_pengguna, nama_pengguna, saldo):
     data_pengguna = muat_data_pengguna()
 
     data_pengguna[id_pengguna] = {
         "nama pengguna": nama_pengguna,
-        "saldo": saldo_awal,
+        "saldo": saldo,
         "riwayat penyetoran": [],
         "riwayat penukaran": []
     }

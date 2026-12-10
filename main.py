@@ -44,7 +44,7 @@ def main():
                 print("Terima kasih telah menggunakan program Trash2Reward!")
                 return
 
-    else:
+    elif pilihan_login == "2":
         id_pengguna, saldo = pendaftaran()
 
     while True:

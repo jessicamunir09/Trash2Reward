@@ -26,7 +26,7 @@ def pendaftaran():
         print("Nama Pengguna tidak boleh kosong.")
         nama_pengguna = input("Masukkan Nama Pengguna: ").strip()
 
-    saldo_awal = 0
-    simpan_data_pendaftaran(id_pengguna, nama_pengguna, saldo_awal)
-    print(f"Pendaftaran berhasil! Akun '{id_pengguna}' telah dibuat dengan saldo awal {saldo_awal} poin.")
-    return id_pengguna, saldo_awal
+    saldo = 0
+    simpan_data_pendaftaran(id_pengguna, nama_pengguna, saldo)
+    print(f"Pendaftaran berhasil! Akun '{id_pengguna}' telah dibuat dengan saldo awal {saldo} poin.")
+    return id_pengguna, saldo
