@@ -15,7 +15,7 @@ def main():
           "2. Daftar (Sign Up), apabila belum memiliki akun\n")
     pilihan_login = input("Masukkan pilihan Anda (1/2): ").strip()
     while pilihan_login not in ("1", "2"):
-        print("Pilihan tidak valid! Silakan ketik 1 untuk login atau ketik 2 untuk daftar")
+        print("Pilihan tidak valid! Silakan ketik 1 untuk login atau ketik 2 untuk daftar.")
         pilihan_login = input("Masukkan pilihan Anda (1/2): ").strip()
 
     if pilihan_login == "1":
@@ -32,7 +32,7 @@ def main():
             print(f"Selamat datang, {pengguna_terdaftar['nama pengguna']}!")
             print(f"Saldo poin Anda: {saldo}")
         else:
-            print("LOGIN GAGAL! Pengguna tidak ditemukan. Silakan melakukan pendaftaran akun terlebih dahulu")
+            print("LOGIN GAGAL! Pengguna tidak ditemukan. Silakan melakukan pendaftaran akun terlebih dahulu.")
             jawaban_daftar = input("Apakah Anda ingin mendaftar sekarang? (Ya/Tidak): ").strip().lower()
             while jawaban_daftar not in ("ya", "tidak"):
                 print("Jawaban tidak valid! Silakan ketik Ya atau Tidak")
@@ -40,11 +40,11 @@ def main():
 
             if jawaban_daftar == "ya":
                 id_pengguna, saldo = pendaftaran()
-            if jawaban_daftar == "tidak":
+            else:
                 print("Terima kasih telah menggunakan program Trash2Reward!")
                 return
 
-    elif pilihan_login == "2":
+    else:
         id_pengguna, saldo = pendaftaran()
 
     while True:
@@ -77,14 +77,14 @@ def main():
             
                 if jawaban_lanjut_penukaran == "ya":
                     saldo = penukaran_poin(id_pengguna)
-                elif jawaban_lanjut_penukaran == "tidak":
+                else:
                     print("Terima kasih telah menyetor sampah di Trash2Reward!")
                     break
 
             elif pilihan_aktivitas == "2":
                 saldo = penukaran_poin(id_pengguna)
 
-            elif pilihan_aktivitas == "3":
+            else:
                 print("Terima kasih telah menggunakan program Trash2Reward!")
                 break
 

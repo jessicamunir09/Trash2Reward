@@ -7,18 +7,10 @@ import simpan_data_pengguna
 from unittest.mock import patch
 
 from cari_pengguna import cari_pengguna
-from pengelolaan_saldo_poin import (
-    tambah_saldo_poin,
-    kurangi_saldo_poin
-)
+from pengelolaan_saldo_poin import tambah_saldo_poin, kurangi_saldo_poin
 from penukaran_poin import penukaran_poin
 from penyetoran_sampah import catat_setoran_sampah
-from simpan_data_pengguna import (
-    simpan_data_pendaftaran,
-    simpan_riwayat_setoran,
-    simpan_riwayat_penukaran
-)
-
+from simpan_data_pengguna import simpan_data_pendaftaran, simpan_riwayat_setoran, simpan_riwayat_penukaran
 
 class TestTrash2Reward(unittest.TestCase):
     def setUp(self):
@@ -34,7 +26,7 @@ class TestTrash2Reward(unittest.TestCase):
 
     # Test 1
     def test_pendaftaran_dan_cari_pengguna(self):
-        simpan_data_pendaftaran("USER005", "Budi", saldo=0)
+        simpan_data_pendaftaran("USER005", "Budi", saldo = 0)
         hasil = cari_pengguna("USER005")
 
         self.assertIsNotNone(hasil)
@@ -81,7 +73,7 @@ class TestTrash2Reward(unittest.TestCase):
 
     @patch("builtins.input", side_effect=["RWD03", "RWD01"])
     def test_alur_penukaran_reward_sukses_dan_saldo_berkurang(self, mock_input):
-        simpan_data_pendaftaran("USER001", "Jessica", saldo=500)
+        simpan_data_pendaftaran("USER001", "Jessica", saldo = 500)
 
         # Berhasil
         penukaran_poin("USER001")
@@ -107,7 +99,6 @@ class TestTrash2Reward(unittest.TestCase):
     def test_validasi_input_setoran_tidak_valid(self, mock_input):
         saldo_akhir = catat_setoran_sampah("USER001")
         self.assertEqual(saldo_akhir, 240)
-
 
 if __name__ == "__main__":
     unittest.main()
