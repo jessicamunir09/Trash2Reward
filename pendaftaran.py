@@ -29,4 +29,4 @@ def pendaftaran():
     saldo = 0
     simpan_data_pendaftaran(id_pengguna, nama_pengguna, saldo)
     print(f"Pendaftaran berhasil! Akun '{id_pengguna}' telah dibuat dengan saldo awal {saldo} poin.")
-    return id_pengguna, saldo
+    return id_pengguna

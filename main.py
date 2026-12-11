@@ -39,13 +39,13 @@ def main():
                 jawaban_daftar = input("Apakah Anda ingin mendaftar sekarang? (Ya/Tidak): ").strip().lower()
 
             if jawaban_daftar == "ya":
-                id_pengguna, saldo = pendaftaran()
+                id_pengguna = pendaftaran()
             else:
                 print("Terima kasih telah menggunakan program Trash2Reward!")
                 return
 
     else:
-        id_pengguna, saldo = pendaftaran()
+        id_pengguna = pendaftaran()
 
     while True:
         jawaban_lanjut_aktivitas = input("\nApakah Anda ingin melanjutkan aktivitas di program Trash2Reward? (Ya/Tidak): ").strip().lower()
@@ -66,7 +66,7 @@ def main():
                 pilihan_aktivitas = input("Masukkan pilihan Anda (1/2/3): ").strip()
 
             if pilihan_aktivitas == "1":
-                saldo = catat_setoran_sampah(id_pengguna)
+                catat_setoran_sampah(id_pengguna)
                 print("=" * 50)
                 print("HALAMAN LANJUTAN SETORAN".center(50))
                 print("=" * 50)
@@ -76,13 +76,13 @@ def main():
                     jawaban_lanjut_penukaran = input("Apakah Anda ingin melanjutkan penukaran reward? (ya/tidak): ").strip().lower()
             
                 if jawaban_lanjut_penukaran == "ya":
-                    saldo = penukaran_poin(id_pengguna)
+                    penukaran_poin(id_pengguna)
                 else:
                     print("Terima kasih telah menyetor sampah di Trash2Reward!")
                     break
 
             elif pilihan_aktivitas == "2":
-                saldo = penukaran_poin(id_pengguna)
+                penukaran_poin(id_pengguna)
 
             else:
                 print("Terima kasih telah menggunakan program Trash2Reward!")
