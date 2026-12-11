@@ -27,10 +27,9 @@ def main():
         pengguna_terdaftar = cari_pengguna(id_pengguna)
 
         if pengguna_terdaftar:
-            saldo = pengguna_terdaftar['saldo']
             print("LOGIN BERHASIL!")
             print(f"Selamat datang, {pengguna_terdaftar['nama pengguna']}!")
-            print(f"Saldo poin Anda: {saldo}")
+            print(f"Saldo poin Anda: {pengguna_terdaftar['saldo']}")
         else:
             print("LOGIN GAGAL! Pengguna tidak ditemukan. Silakan melakukan pendaftaran akun terlebih dahulu.")
             jawaban_daftar = input("Apakah Anda ingin mendaftar sekarang? (Ya/Tidak): ").strip().lower()
@@ -79,7 +78,7 @@ def main():
                     penukaran_poin(id_pengguna)
                 else:
                     print("Terima kasih telah menyetor sampah di Trash2Reward!")
-                    break
+                    continue
 
             elif pilihan_aktivitas == "2":
                 penukaran_poin(id_pengguna)
