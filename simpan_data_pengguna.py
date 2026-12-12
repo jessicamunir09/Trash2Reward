@@ -23,7 +23,7 @@ def simpan_riwayat_setoran(id_pengguna, detail_setoran, saldo):
     data_pengguna[id_pengguna]["saldo"] = saldo
 
     for waktu, jenis, berat, poin in detail_setoran:
-        data_pengguna[id_pengguna].setdefault("riwayat penyetoran", []).append({
+        data_pengguna[id_pengguna]["riwayat penyetoran"].append({
             "tanggal dan waktu transaksi": waktu,
             "jenis sampah": jenis,
             "berat sampah (kg)": berat,
@@ -36,7 +36,7 @@ def simpan_riwayat_penukaran(id_pengguna, kode_reward, poin_dibutuhkan, saldo):
 
     data_pengguna[id_pengguna]["saldo"] = saldo
 
-    data_pengguna[id_pengguna].setdefault("riwayat penukaran", []).append({
+    data_pengguna[id_pengguna]["riwayat penukaran"].append({
         "tanggal dan waktu transaksi": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "jenis reward": kode_reward,
         "poin ditukar": poin_dibutuhkan,

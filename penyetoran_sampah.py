@@ -65,5 +65,3 @@ def catat_setoran_sampah(id_pengguna):
 
     print(f"\nTotal poin yang diperoleh dari hasil setoran sampah Anda adalah {poin_diperoleh} poin.")
     print(f"Saldo terbaru Anda: {saldo} poin.")
-
-    return saldo

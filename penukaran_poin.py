@@ -44,5 +44,3 @@ def penukaran_poin(id_pengguna):
         print("Reward gagal ditukar!")
         print(f"Sisa poin: {saldo} Poin\n")
         print("Silakan melakukan setoran sampah untuk mendapatkan poin.")
-    
-    return saldo
