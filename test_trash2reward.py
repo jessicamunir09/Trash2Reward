@@ -11,6 +11,7 @@ from pengelolaan_saldo_poin import tambah_saldo_poin, kurangi_saldo_poin
 from penukaran_poin import penukaran_poin
 from penyetoran_sampah import catat_setoran_sampah
 from simpan_data_pengguna import simpan_data_pendaftaran, simpan_riwayat_setoran, simpan_riwayat_penukaran
+from pendaftaran import pendaftaran
 
 class TestTrash2Reward(unittest.TestCase):
     def setUp(self):
@@ -27,7 +28,7 @@ class TestTrash2Reward(unittest.TestCase):
     # Test 1
     def test_pendaftaran_dan_cari_pengguna(self):
         simpan_data_pendaftaran("budi_05", "Budi", saldo = 0)
-        hasil = cari_pengguna("budi_)5")
+        hasil = cari_pengguna("budi_05")
 
         self.assertIsNotNone(hasil)
         self.assertEqual(hasil["nama pengguna"], "Budi")
@@ -54,14 +55,15 @@ class TestTrash2Reward(unittest.TestCase):
 
         data = muat_data_pengguna.muat_data_pengguna()
         self.assertEqual(data["jessica_01"]["saldo"], 20)
-        self.assertEqual(len(data["jessica_01"]["riwayat penyetoran"]), 1)
+        self.assertEqual(len(data["jessica_01"]["riwayat setoran"]), 1)
         self.assertEqual(len(data["jessica_01"]["riwayat penukaran"]), 1)
 
     # Test 4 (Input)
     @patch("builtins.input", side_effect=["plastik", "1", "tidak"])
     def test_alur_input_setoran_sampah(self, mock_input):
-        saldo_akhir = catat_setoran_sampah("jessica_01")
-        self.assertEqual(saldo_akhir, 220)
+        catat_setoran_sampah("jessica_01")
+        data = muat_data_pengguna.muat_data_pengguna()
+        self.assertEqual(data["jessica_01"]["saldo"], 220)
 
     @patch("builtins.input", side_effect=["RWD99", "RWD03"])
     def test_penukaran_reward_tidak_valid(self, mock_input):
@@ -89,16 +91,54 @@ class TestTrash2Reward(unittest.TestCase):
 
     @patch("builtins.input", side_effect=["plastik", "1", "ya", "kaleng", "2", "tidak"])
     def test_setoran_sampah_ganda(self, mock_input):
-        saldo_akhir = catat_setoran_sampah("jessica_01")
-        self.assertEqual(saldo_akhir, 320)
+        catat_setoran_sampah("jessica_01")
 
         data = muat_data_pengguna.muat_data_pengguna()
-        self.assertEqual(len(data["jessica_01"]["riwayat penyetoran"]), 2)
+        self.assertEqual(data["jessica_01"]["saldo"], 320)
+        self.assertEqual(len(data["jessica_01"]["riwayat setoran"]), 2)
 
     @patch("builtins.input", side_effect=["kaca", "kertas", "0", "kertas", "2", "tidak"])
     def test_validasi_input_setoran_tidak_valid(self, mock_input):
-        saldo_akhir = catat_setoran_sampah("jessica_01")
-        self.assertEqual(saldo_akhir, 240)
+        catat_setoran_sampah("jessica_01")
+
+        data = muat_data_pengguna.muat_data_pengguna()
+        self.assertEqual(data["jessica_01"]["saldo"], 240)
+
+    @patch("builtins.input", side_effect=["Joni01", "joni 01", "joni@01", "joni_01.a", "Joni"])
+    def test_pendaftaran_id_invalid_lalu_valid(self, mock_input):
+        hasil_id = pendaftaran()
+        self.assertEqual(hasil_id, "joni_01.a")
+        self.assertEqual(mock_input.call_count, 5)
+
+        data = muat_data_pengguna.muat_data_pengguna()
+        self.assertIn("joni_01.a", data)
+        self.assertEqual(data["joni_01.a"]["nama pengguna"], "Joni")
+        self.assertEqual(data["joni_01.a"]["saldo"], 0)
+
+    @patch("builtins.input", side_effect=["Budi01", "budi 01", "budi@01", "budi-01"])
+    def test_pendaftaran_id_invalid_doang(self, mock_input):
+        data_awal = muat_data_pengguna.muat_data_pengguna()
+
+        # Karena semua inputnya gak valid, maka loop akan terus meminta input hingga mock habis (StopIteration)
+        with self.assertRaises(StopIteration):
+            pendaftaran()
+
+        self.assertEqual(mock_input.call_count, 5)
+        # Mastiin bahwa gak ada id valid yang ke simpan di file json
+        data_akhir = muat_data_pengguna.muat_data_pengguna()
+        self.assertEqual(data_awal, data_akhir)
+
+    @patch("builtins.input", side_effect=["siti.nur_1", "Siti Nurhaliza"])
+    def test_pendaftaran_id_langsung_valid(self, mock_input):
+        hasil_id = pendaftaran()
+        self.assertEqual(hasil_id, "siti.nur_1")
+        self.assertEqual(mock_input.call_count, 2)
+
+        data = muat_data_pengguna.muat_data_pengguna()
+        self.assertIn("siti.nur_1", data)
+        self.assertEqual(data["siti.nur_1"]["nama pengguna"], "Siti Nurhaliza")
+        self.assertEqual(data["siti.nur_1"]["saldo"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

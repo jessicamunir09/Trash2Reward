@@ -12,7 +12,7 @@ def simpan_data_pendaftaran(id_pengguna, nama_pengguna, saldo):
     data_pengguna[id_pengguna] = {
         "nama pengguna": nama_pengguna,
         "saldo": saldo,
-        "riwayat penyetoran": [],
+        "riwayat setoran": [],
         "riwayat penukaran": []
     }
     tulis_data_pengguna(data_pengguna)
@@ -23,7 +23,7 @@ def simpan_riwayat_setoran(id_pengguna, detail_setoran, saldo):
     data_pengguna[id_pengguna]["saldo"] = saldo
 
     for waktu, jenis, berat, poin in detail_setoran:
-        data_pengguna[id_pengguna]["riwayat penyetoran"].append({
+        data_pengguna[id_pengguna]["riwayat setoran"].append({
             "tanggal dan waktu transaksi": waktu,
             "jenis sampah": jenis,
             "berat sampah (kg)": berat,

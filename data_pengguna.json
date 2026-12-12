@@ -2,19 +2,19 @@
     "jessica_01": {
         "nama pengguna": "Jessica",
         "saldo": 250.0,
-        "riwayat penyetoran": [],
+        "riwayat setoran": [],
         "riwayat penukaran": []
     },
     "gabriel_02": {
         "nama pengguna": "Gabriel",
         "saldo": 250.0,
-        "riwayat penyetoran": [],
+        "riwayat setoran": [],
         "riwayat penukaran": []
     },
     "rahmat_03": {
         "nama pengguna": "Rahmat",
         "saldo": 250.0,
-        "riwayat penyetoran": [],
+        "riwayat setoran": [],
         "riwayat penukaran": []
     }
 }
